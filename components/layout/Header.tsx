@@ -47,6 +47,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- closes the mobile menu on navigation
     setMobileOpen(false);
   }, [pathname]);
 
