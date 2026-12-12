@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { ArticleForm } from "@/components/admin/ArticleForm";
 
-export default async function EditArticlePage({ params }: { params: { id: string } }) {
-  const article = await prisma.article.findUnique({ where: { id: params.id } });
+export default async function EditArticlePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const article = await prisma.article.findUnique({ where: { id } });
   if (!article) notFound();
 
   return (
