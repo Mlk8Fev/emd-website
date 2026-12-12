@@ -1,32 +1,41 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Montserrat, Nunito, Lora } from "next/font/google";
+import localFont from "next/font/local";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
+// Polices auto-hébergées (fichiers dans ./fonts) au lieu de next/font/google :
+// le serveur de build Hostinger n'a pas accès à fonts.googleapis.com, ce qui
+// faisait planter `next build` (TypeError dans le loader Google Fonts).
+// Ce sont les mêmes fichiers variables que Google servait (woff2, subset latin).
+const playfair = localFont({
+  src: "./fonts/playfair-display.woff2",
   variable: "--font-playfair",
-  weight: ["500", "600", "700", "800"],
+  weight: "500 800",
+  display: "swap",
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
+const montserrat = localFont({
+  src: "./fonts/montserrat.woff2",
   variable: "--font-montserrat",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400 800",
+  display: "swap",
 });
 
-const nunito = Nunito({
-  subsets: ["latin"],
+const nunito = localFont({
+  src: "./fonts/nunito.woff2",
   variable: "--font-nunito",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
-const lora = Lora({
-  subsets: ["latin"],
+const lora = localFont({
+  src: [
+    { path: "./fonts/lora-normal.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/lora-italic.woff2", weight: "400 600", style: "italic" },
+  ],
   variable: "--font-lora",
-  style: ["italic", "normal"],
-  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
