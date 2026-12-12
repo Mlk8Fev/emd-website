@@ -9,11 +9,12 @@ import { formatDate } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const article = await prisma.article.findUnique({ where: { slug: params.slug } });
+  const { slug } = await params;
+  const article = await prisma.article.findUnique({ where: { slug } });
   if (!article) return { title: "Article introuvable" };
   return {
     title: article.title,
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const article = await prisma.article.findUnique({ where: { slug: params.slug } });
+  const { slug } = await params;
+  const article = await prisma.article.findUnique({ where: { slug } });
 
   if (!article || !article.published) notFound();
 
